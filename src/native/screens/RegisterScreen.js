@@ -1,4 +1,4 @@
-import React, { useState, useMemo } from "react";
+import React, { useState, useMemo, useRef } from "react";
 import {
   View,
   Text,
@@ -7,6 +7,7 @@ import {
   TouchableOpacity,
   StyleSheet,
   Alert,
+  Animated,
 } from "react-native";
 import { Ionicons } from "@expo/vector-icons";
 import { useTheme } from "../contexts/ThemeContext";
@@ -14,6 +15,8 @@ import { useData } from "../contexts/DataContext";
 import Header from "../components/Header";
 import LessonCard from "../components/LessonCard";
 import LessonFormModal from "../components/LessonFormModal";
+
+const AnimatedFlatList = Animated.createAnimatedComponent(FlatList);
 
 export default function RegisterScreen() {
   const { colors } = useTheme();
@@ -24,6 +27,8 @@ export default function RegisterScreen() {
   const [showModal, setShowModal] = useState(false);
   const [editingId, setEditingId] = useState(null);
   const [editData, setEditData] = useState(null);
+
+  const scrollY = useRef(new Animated.Value(0)).current;
 
   const filtered = useMemo(() => {
     return lessons.filter((l) => {
@@ -66,6 +71,7 @@ export default function RegisterScreen() {
         title="Lesson Register"
         subtitle="Daily Classroom Log"
         statBadge={`${lessons.length} Lessons · ${classes.length} Classes`}
+        scrollY={scrollY}
       />
 
       {/* Quick Action Banner */}
@@ -170,8 +176,8 @@ export default function RegisterScreen() {
         </View>
       ) : null}
 
-      {/* List */}
-      <FlatList
+      {/* Animated Scroll List */}
+      <AnimatedFlatList
         data={filtered}
         keyExtractor={(item) => item.id}
         renderItem={({ item }) => (
@@ -179,6 +185,11 @@ export default function RegisterScreen() {
         )}
         contentContainerStyle={styles.listContent}
         showsVerticalScrollIndicator={false}
+        onScroll={Animated.event(
+          [{ nativeEvent: { contentOffset: { y: scrollY } } }],
+          { useNativeDriver: false }
+        )}
+        scrollEventThrottle={16}
         ListEmptyComponent={
           <View style={[styles.emptyCard, { backgroundColor: colors.card, borderColor: colors.border }]}>
             <View style={[styles.emptyIconBg, { backgroundColor: colors.primaryLight }]}>
