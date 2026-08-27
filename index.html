@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1, user-scalable=no" />
+    <meta name="theme-color" content="#064e3b" />
+    <meta name="description" content="Lesson Register — A mobile-friendly lesson tracking app for teachers. Log topics, manage timetables, track syllabus coverage, and scan handwritten notes with AI." />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="Lesson Register" />
+    <meta property="og:title" content="Lesson Register" />
+    <meta property="og:description" content="Track lessons, manage timetables, and monitor syllabus coverage — a teacher's digital companion." />
+    <meta property="og:type" content="website" />
+    <link rel="manifest" href="/manifest.json" />
+    <link rel="icon" type="image/svg+xml" href="/icons/favicon.svg" />
+    <link rel="apple-touch-icon" href="/icons/icon-192.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <title>Lesson Register</title>
+    <style>
+      input, textarea, select, button {
+        outline: none !important;
+        box-shadow: none !important;
+      }
+      input:focus, textarea:focus, select:focus {
+        outline: none !important;
+      }
+      *:focus {
+        outline: none !important;
+      }
+    </style>
+  </head>
+  <body>
+    <noscript>
+      <div style="text-align:center;padding:2rem;font-family:sans-serif;">
+        <h1>Lesson Register</h1>
+        <p>Please enable JavaScript to use this app.</p>
+      </div>
+    </noscript>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>

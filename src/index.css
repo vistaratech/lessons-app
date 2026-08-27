@@ -1,0 +1,61 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html, body, #root {
+  height: 100%;
+}
+
+/* Dark mode transitions */
+html {
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 4px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(120, 113, 108, 0.3);
+  border-radius: 999px;
+}
+
+.dark ::-webkit-scrollbar-thumb {
+  background: rgba(120, 113, 108, 0.2);
+}
+
+/* Smooth focus styles */
+input:focus, select:focus, textarea:focus, button:focus-visible {
+  outline: 2px solid #065f46;
+  outline-offset: 2px;
+}
+
+.dark input:focus, .dark select:focus, .dark textarea:focus, .dark button:focus-visible {
+  outline-color: #34d399;
+}
+
+/* Prevent iOS zoom on inputs */
+@media screen and (max-width: 768px) {
+  input, select, textarea {
+    font-size: 16px !important;
+  }
+}
+
+/* Date input dark mode fix */
+.dark input[type="date"]::-webkit-calendar-picker-indicator {
+  filter: invert(1);
+}
+
+/* Checkbox accent */
+input[type="checkbox"] {
+  accent-color: #065f46;
+}
+
+.dark input[type="checkbox"] {
+  accent-color: #34d399;
+}

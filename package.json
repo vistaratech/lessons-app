@@ -1,0 +1,41 @@
+{
+  "name": "lesson-register",
+  "version": "1.0.0",
+  "main": "index.js",
+  "scripts": {
+    "start": "expo start",
+    "android": "expo start --android",
+    "dev": "vite",
+    "build": "vite build"
+  },
+  "dependencies": {
+    "@expo/vector-icons": "^15.1.1",
+    "@neondatabase/serverless": "^1.1.0",
+    "@react-native-async-storage/async-storage": "2.2.0",
+    "@react-navigation/bottom-tabs": "^7.18.18",
+    "@react-navigation/native": "^7.3.18",
+    "expo": "^57.0.17",
+    "expo-camera": "^57.0.4",
+    "expo-haptics": "^57.0.2",
+    "expo-image-picker": "^57.0.14",
+    "expo-status-bar": "^57.0.1",
+    "lucide-react": "^0.383.0",
+    "react": "19.2.3",
+    "react-dom": "19.2.3",
+    "react-native": "0.86.3",
+    "react-native-safe-area-context": "~5.7.0",
+    "react-native-screens": "~4.26.0",
+    "react-native-web": "^0.21.2",
+    "react-router-dom": "^7.18.2",
+    "tesseract.js": "^7.0.0"
+  },
+  "devDependencies": {
+    "@babel/core": "^7.25.2",
+    "@vitejs/plugin-react": "^4.2.1",
+    "autoprefixer": "^10.4.19",
+    "babel-preset-expo": "^57.0.9",
+    "postcss": "^8.4.38",
+    "tailwindcss": "^3.4.3",
+    "vite": "^5.2.0"
+  }
+}

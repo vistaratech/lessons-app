@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Lesson Register</string>
+    <string name="title_activity_main">Lesson Register</string>
+    <string name="package_name">com.lessonregister.app</string>
+    <string name="custom_url_scheme">com.lessonregister.app</string>
+</resources>

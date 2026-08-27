@@ -1,0 +1,44 @@
+{
+  "expo": {
+    "name": "Lesson Register",
+    "slug": "lesson-register",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./public/icons/icon-512.png",
+    "userInterfaceStyle": "automatic",
+    "splash": {
+      "image": "./public/icons/icon-512.png",
+      "resizeMode": "contain",
+      "backgroundColor": "#064e3b"
+    },
+    "ios": {
+      "supportsTablet": true
+    },
+    "android": {
+      "adaptiveIcon": {
+        "foregroundImage": "./public/icons/icon-512.png",
+        "backgroundColor": "#064e3b"
+      },
+      "package": "com.lessonregister.app",
+      "permissions": [
+        "CAMERA",
+        "READ_EXTERNAL_STORAGE",
+        "WRITE_EXTERNAL_STORAGE"
+      ]
+    },
+    "plugins": [
+      [
+        "expo-camera",
+        {
+          "cameraPermission": "Allow Lesson Register to access camera for scanning lesson books."
+        }
+      ],
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "Allow Lesson Register to select notebook and textbook photos."
+        }
+      ]
+    ]
+  }
+}
