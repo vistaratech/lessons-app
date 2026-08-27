@@ -12,7 +12,7 @@ export default function Header({ title, subtitle, statBadge, rightAction }) {
   const currentUser = auth.currentUser;
   const logout = auth.logout || (() => {});
 
-  const dynamicPaddingTop = Math.max(insets.top + 10, Platform.OS === "ios" ? 54 : 46);
+  const dynamicPaddingTop = Platform.OS === "web" ? 24 : Math.max(insets.top + 10, 48);
 
   const handleConfirmLogout = () => {
     if (Platform.OS === "web") {
@@ -36,7 +36,7 @@ export default function Header({ title, subtitle, statBadge, rightAction }) {
 
   return (
     <View style={[styles.container, { backgroundColor: colors.headerGradStart, paddingTop: dynamicPaddingTop }]}>
-      <StatusBar barStyle="light-content" backgroundColor={colors.headerGradStart} />
+      <StatusBar barStyle="light-content" backgroundColor={colors.headerGradStart} translucent />
 
       {/* Top action row */}
       <View style={styles.topRow}>

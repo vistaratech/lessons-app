@@ -16,8 +16,8 @@ export default function TabNavigator() {
   const { colors, dark } = useTheme();
   const insets = useSafeAreaInsets();
 
-  const bottomInset = Math.max(insets.bottom, Platform.OS === "ios" ? 20 : 10);
-  const tabHeight = 60 + bottomInset;
+  const bottomInset = Platform.OS === "ios" ? Math.max(insets.bottom, 20) : 6;
+  const tabHeight = Platform.OS === "ios" ? 58 + bottomInset : 64;
 
   return (
     <Tab.Navigator
@@ -30,7 +30,7 @@ export default function TabNavigator() {
           borderTopWidth: 1,
           height: tabHeight,
           paddingBottom: bottomInset,
-          paddingTop: 8,
+          paddingTop: 6,
           elevation: 12,
           shadowColor: "#000",
           shadowOffset: { width: 0, height: -3 },
@@ -40,7 +40,7 @@ export default function TabNavigator() {
         tabBarActiveTintColor: colors.tabBarActive,
         tabBarInactiveTintColor: colors.tabBarInactive,
         tabBarLabelStyle: {
-          fontSize: 11,
+          fontSize: 10,
           fontWeight: "700",
           marginTop: 2,
         },
@@ -59,12 +59,14 @@ export default function TabNavigator() {
 
           return (
             <View
-              style={[
-                styles.iconWrapper,
-                focused && {
-                  backgroundColor: colors.primaryLight,
-                },
-              ]}
+              style={{
+                width: 44,
+                height: 28,
+                borderRadius: 14,
+                alignItems: "center",
+                justifyContent: "center",
+                backgroundColor: focused ? colors.primaryLight : "transparent",
+              }}
             >
               <Ionicons name={iconName} size={20} color={color} />
             </View>
@@ -79,13 +81,3 @@ export default function TabNavigator() {
     </Tab.Navigator>
   );
 }
-
-const styles = StyleSheet.create({
-  iconWrapper: {
-    paddingHorizontal: 12,
-    paddingVertical: 3,
-    borderRadius: 12,
-    alignItems: "center",
-    justifyContent: "center",
-  },
-});
