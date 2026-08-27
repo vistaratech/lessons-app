@@ -1,6 +1,7 @@
 import React from "react";
 import { View, StyleSheet, Platform } from "react-native";
 import { createBottomTabNavigator } from "@react-navigation/bottom-tabs";
+import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { Ionicons } from "@expo/vector-icons";
 import { useTheme } from "../contexts/ThemeContext";
 
@@ -13,6 +14,10 @@ const Tab = createBottomTabNavigator();
 
 export default function TabNavigator() {
   const { colors, dark } = useTheme();
+  const insets = useSafeAreaInsets();
+
+  const bottomInset = Math.max(insets.bottom, Platform.OS === "ios" ? 20 : 10);
+  const tabHeight = 60 + bottomInset;
 
   return (
     <Tab.Navigator
@@ -23,9 +28,9 @@ export default function TabNavigator() {
           backgroundColor: colors.tabBarBg,
           borderTopColor: colors.tabBarBorder,
           borderTopWidth: 1,
-          height: Platform.OS === "ios" ? 88 : 68,
-          paddingBottom: Platform.OS === "ios" ? 28 : 8,
-          paddingTop: 6,
+          height: tabHeight,
+          paddingBottom: bottomInset,
+          paddingTop: 8,
           elevation: 12,
           shadowColor: "#000",
           shadowOffset: { width: 0, height: -3 },
@@ -35,11 +40,11 @@ export default function TabNavigator() {
         tabBarActiveTintColor: colors.tabBarActive,
         tabBarInactiveTintColor: colors.tabBarInactive,
         tabBarLabelStyle: {
-          fontSize: 10,
+          fontSize: 11,
           fontWeight: "700",
-          marginBottom: 4,
+          marginTop: 2,
         },
-        tabBarIcon: ({ focused, color, size }) => {
+        tabBarIcon: ({ focused, color }) => {
           let iconName;
 
           if (route.name === "Register") {
@@ -78,7 +83,7 @@ export default function TabNavigator() {
 const styles = StyleSheet.create({
   iconWrapper: {
     paddingHorizontal: 12,
-    paddingVertical: 2,
+    paddingVertical: 3,
     borderRadius: 12,
     alignItems: "center",
     justifyContent: "center",

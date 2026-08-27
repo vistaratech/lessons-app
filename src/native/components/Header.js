@@ -1,14 +1,18 @@
 import React from "react";
 import { View, Text, TouchableOpacity, StyleSheet, StatusBar, Alert, Platform } from "react-native";
+import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { useTheme } from "../contexts/ThemeContext";
 import { useAuth } from "../contexts/AuthContext";
 import { Ionicons } from "@expo/vector-icons";
 
 export default function Header({ title, subtitle, statBadge, rightAction }) {
+  const insets = useSafeAreaInsets();
   const { dark, toggleTheme, colors } = useTheme();
   const auth = useAuth() || {};
   const currentUser = auth.currentUser;
   const logout = auth.logout || (() => {});
+
+  const dynamicPaddingTop = Math.max(insets.top + 10, Platform.OS === "ios" ? 54 : 46);
 
   const handleConfirmLogout = () => {
     if (Platform.OS === "web") {
@@ -31,7 +35,7 @@ export default function Header({ title, subtitle, statBadge, rightAction }) {
   };
 
   return (
-    <View style={[styles.container, { backgroundColor: colors.headerGradStart }]}>
+    <View style={[styles.container, { backgroundColor: colors.headerGradStart, paddingTop: dynamicPaddingTop }]}>
       <StatusBar barStyle="light-content" backgroundColor={colors.headerGradStart} />
 
       {/* Top action row */}
@@ -77,7 +81,6 @@ export default function Header({ title, subtitle, statBadge, rightAction }) {
 
 const styles = StyleSheet.create({
   container: {
-    paddingTop: 50,
     paddingBottom: 18,
     paddingHorizontal: 20,
     borderBottomLeftRadius: 28,
