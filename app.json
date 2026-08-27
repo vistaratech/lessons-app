@@ -21,9 +21,11 @@
       },
       "package": "com.lessonregister.app",
       "permissions": [
-        "CAMERA",
-        "READ_EXTERNAL_STORAGE",
-        "WRITE_EXTERNAL_STORAGE"
+        "android.permission.CAMERA",
+        "android.permission.READ_EXTERNAL_STORAGE",
+        "android.permission.WRITE_EXTERNAL_STORAGE",
+        "android.permission.CAMERA",
+        "android.permission.RECORD_AUDIO"
       ]
     },
     "plugins": [
@@ -39,6 +41,11 @@
           "photosPermission": "Allow Lesson Register to select notebook and textbook photos."
         }
       ]
-    ]
+    ],
+    "extra": {
+      "eas": {
+        "projectId": "34f0a10b-f658-4830-a63a-f34ce51ccfd0"
+      }
+    }
   }
 }
