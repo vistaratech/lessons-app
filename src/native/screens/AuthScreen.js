@@ -9,12 +9,18 @@ import {
   ActivityIndicator,
   Alert,
   StatusBar,
+  KeyboardAvoidingView,
+  Platform,
+  TouchableWithoutFeedback,
+  Keyboard,
 } from "react-native";
+import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { Ionicons } from "@expo/vector-icons";
 import { useTheme } from "../contexts/ThemeContext";
 import { useAuth } from "../contexts/AuthContext";
 
 export default function AuthScreen() {
+  const insets = useSafeAreaInsets();
   const { colors } = useTheme();
   const { login, register, loginDemo } = useAuth();
 
@@ -27,6 +33,7 @@ export default function AuthScreen() {
   const [loading, setLoading] = useState(false);
 
   const handleSubmit = async () => {
+    Keyboard.dismiss();
     if (!email.trim() || !password.trim()) {
       Alert.alert("Missing Details", "Please enter your Email and Password.");
       return;
@@ -52,6 +59,7 @@ export default function AuthScreen() {
   };
 
   const handleDemoLogin = async () => {
+    Keyboard.dismiss();
     setLoading(true);
     try {
       await loginDemo();
@@ -62,154 +70,180 @@ export default function AuthScreen() {
     }
   };
 
+  const headerPaddingTop = Platform.OS === "web" ? 32 : Math.max(insets.top + 12, 48);
+
   return (
-    <View style={[styles.container, { backgroundColor: colors.background }]}>
-      <StatusBar barStyle="light-content" backgroundColor={colors.headerGradStart} />
+    <KeyboardAvoidingView
+      style={[styles.container, { backgroundColor: colors.background }]}
+      behavior={Platform.OS === "ios" ? "padding" : "height"}
+      keyboardVerticalOffset={Platform.OS === "ios" ? 0 : 20}
+    >
+      <StatusBar barStyle="light-content" backgroundColor={colors.headerGradStart} translucent />
 
-      {/* Header Banner */}
-      <View style={[styles.headerBanner, { backgroundColor: colors.headerGradStart }]}>
-        <View style={styles.iconCircle}>
-          <Ionicons name="school" size={32} color="#FFFFFF" />
-        </View>
-        <Text style={styles.appTitle}>Lesson Register</Text>
-        <Text style={styles.appSubtitle}>Teacher's Cloud Workspace</Text>
-      </View>
-
-      <ScrollView contentContainerStyle={styles.scrollContent} showsVerticalScrollIndicator={false}>
-        <View style={[styles.authCard, { backgroundColor: colors.card, borderColor: colors.border }]}>
-          {/* Segmented Mode Switcher */}
-          <View style={[styles.switcherContainer, { backgroundColor: colors.background, borderColor: colors.border }]}>
-            <TouchableOpacity
-              onPress={() => setMode("login")}
-              style={[
-                styles.switcherTab,
-                mode === "login" && { backgroundColor: colors.primary, borderRadius: 12 },
-              ]}
-              activeOpacity={0.8}
-            >
-              <Text style={[styles.switcherText, { color: mode === "login" ? "#FFFFFF" : colors.textMuted }]}>
-                Sign In
-              </Text>
-            </TouchableOpacity>
-
-            <TouchableOpacity
-              onPress={() => setMode("register")}
-              style={[
-                styles.switcherTab,
-                mode === "register" && { backgroundColor: colors.primary, borderRadius: 12 },
-              ]}
-              activeOpacity={0.8}
-            >
-              <Text style={[styles.switcherText, { color: mode === "register" ? "#FFFFFF" : colors.textMuted }]}>
-                Create Account
-              </Text>
-            </TouchableOpacity>
+      <TouchableWithoutFeedback onPress={Keyboard.dismiss} accessible={false}>
+        <View style={{ flex: 1 }}>
+          {/* Header Banner */}
+          <View style={[styles.headerBanner, { backgroundColor: colors.headerGradStart, paddingTop: headerPaddingTop }]}>
+            <View style={styles.iconCircle}>
+              <Ionicons name="school" size={28} color="#FFFFFF" />
+            </View>
+            <Text style={styles.appTitle}>Lesson Register</Text>
+            <Text style={styles.appSubtitle}>Teacher's Cloud Workspace</Text>
           </View>
 
-          {/* Form Fields */}
-          {mode === "register" ? (
-            <View style={styles.fieldBox}>
-              <Text style={[styles.label, { color: colors.textSecondary }]}>Full Name</Text>
-              <View style={[styles.inputRow, { backgroundColor: colors.background, borderColor: colors.border }]}>
-                <Ionicons name="person-outline" size={18} color={colors.textMuted} />
-                <TextInput
-                  style={[styles.input, { color: colors.text }]}
-                  placeholder="e.g. Dr. Ananya Sharma"
-                  placeholderTextColor={colors.textMuted}
-                  value={name}
-                  onChangeText={setName}
-                />
+          <ScrollView
+            contentContainerStyle={styles.scrollContent}
+            showsVerticalScrollIndicator={false}
+            keyboardShouldPersistTaps="handled"
+            bounces={true}
+          >
+            <View style={[styles.authCard, { backgroundColor: colors.card, borderColor: colors.border }]}>
+              {/* Segmented Mode Switcher */}
+              <View style={[styles.switcherContainer, { backgroundColor: colors.background, borderColor: colors.border }]}>
+                <TouchableOpacity
+                  onPress={() => {
+                    Keyboard.dismiss();
+                    setMode("login");
+                  }}
+                  style={[
+                    styles.switcherTab,
+                    mode === "login" && { backgroundColor: colors.primary, borderRadius: 12 },
+                  ]}
+                  activeOpacity={0.8}
+                >
+                  <Text style={[styles.switcherText, { color: mode === "login" ? "#FFFFFF" : colors.textMuted }]}>
+                    Sign In
+                  </Text>
+                </TouchableOpacity>
+
+                <TouchableOpacity
+                  onPress={() => {
+                    Keyboard.dismiss();
+                    setMode("register");
+                  }}
+                  style={[
+                    styles.switcherTab,
+                    mode === "register" && { backgroundColor: colors.primary, borderRadius: 12 },
+                  ]}
+                  activeOpacity={0.8}
+                >
+                  <Text style={[styles.switcherText, { color: mode === "register" ? "#FFFFFF" : colors.textMuted }]}>
+                    Create Account
+                  </Text>
+                </TouchableOpacity>
               </View>
-            </View>
-          ) : null}
 
-          <View style={styles.fieldBox}>
-            <Text style={[styles.label, { color: colors.textSecondary }]}>Email Address</Text>
-            <View style={[styles.inputRow, { backgroundColor: colors.background, borderColor: colors.border }]}>
-              <Ionicons name="mail-outline" size={18} color={colors.textMuted} />
-              <TextInput
-                style={[styles.input, { color: colors.text }]}
-                placeholder="teacher@school.edu"
-                placeholderTextColor={colors.textMuted}
-                keyboardType="email-address"
-                autoCapitalize="none"
-                value={email}
-                onChangeText={setEmail}
-              />
-            </View>
-          </View>
+              {/* Form Fields */}
+              {mode === "register" ? (
+                <View style={styles.fieldBox}>
+                  <Text style={[styles.label, { color: colors.textSecondary }]}>Full Name</Text>
+                  <View style={[styles.inputRow, { backgroundColor: colors.background, borderColor: colors.border }]}>
+                    <Ionicons name="person-outline" size={18} color={colors.textMuted} />
+                    <TextInput
+                      style={[styles.input, { color: colors.text }]}
+                      placeholder="e.g. Dr. Ananya Sharma"
+                      placeholderTextColor={colors.textMuted}
+                      value={name}
+                      onChangeText={setName}
+                      returnKeyType="next"
+                    />
+                  </View>
+                </View>
+              ) : null}
 
-          {mode === "register" ? (
-            <View style={styles.fieldBox}>
-              <Text style={[styles.label, { color: colors.textSecondary }]}>School / Institution (Optional)</Text>
-              <View style={[styles.inputRow, { backgroundColor: colors.background, borderColor: colors.border }]}>
-                <Ionicons name="business-outline" size={18} color={colors.textMuted} />
-                <TextInput
-                  style={[styles.input, { color: colors.text }]}
-                  placeholder="e.g. Delhi Public School"
-                  placeholderTextColor={colors.textMuted}
-                  value={school}
-                  onChangeText={setSchool}
-                />
+              <View style={styles.fieldBox}>
+                <Text style={[styles.label, { color: colors.textSecondary }]}>Email Address</Text>
+                <View style={[styles.inputRow, { backgroundColor: colors.background, borderColor: colors.border }]}>
+                  <Ionicons name="mail-outline" size={18} color={colors.textMuted} />
+                  <TextInput
+                    style={[styles.input, { color: colors.text }]}
+                    placeholder="teacher@school.edu"
+                    placeholderTextColor={colors.textMuted}
+                    keyboardType="email-address"
+                    autoCapitalize="none"
+                    value={email}
+                    onChangeText={setEmail}
+                    returnKeyType="next"
+                  />
+                </View>
               </View>
-            </View>
-          ) : null}
 
-          <View style={styles.fieldBox}>
-            <Text style={[styles.label, { color: colors.textSecondary }]}>Password</Text>
-            <View style={[styles.inputRow, { backgroundColor: colors.background, borderColor: colors.border }]}>
-              <Ionicons name="lock-closed-outline" size={18} color={colors.textMuted} />
-              <TextInput
-                style={[styles.input, { color: colors.text }]}
-                placeholder="••••••••"
-                placeholderTextColor={colors.textMuted}
-                secureTextEntry={!showPassword}
-                value={password}
-                onChangeText={setPassword}
-              />
-              <TouchableOpacity onPress={() => setShowPassword(!showPassword)}>
-                <Ionicons name={showPassword ? "eye-off-outline" : "eye-outline"} size={18} color={colors.textMuted} />
+              {mode === "register" ? (
+                <View style={styles.fieldBox}>
+                  <Text style={[styles.label, { color: colors.textSecondary }]}>School / Institution (Optional)</Text>
+                  <View style={[styles.inputRow, { backgroundColor: colors.background, borderColor: colors.border }]}>
+                    <Ionicons name="business-outline" size={18} color={colors.textMuted} />
+                    <TextInput
+                      style={[styles.input, { color: colors.text }]}
+                      placeholder="e.g. Delhi Public School"
+                      placeholderTextColor={colors.textMuted}
+                      value={school}
+                      onChangeText={setSchool}
+                      returnKeyType="next"
+                    />
+                  </View>
+                </View>
+              ) : null}
+
+              <View style={styles.fieldBox}>
+                <Text style={[styles.label, { color: colors.textSecondary }]}>Password</Text>
+                <View style={[styles.inputRow, { backgroundColor: colors.background, borderColor: colors.border }]}>
+                  <Ionicons name="lock-closed-outline" size={18} color={colors.textMuted} />
+                  <TextInput
+                    style={[styles.input, { color: colors.text }]}
+                    placeholder="••••••••"
+                    placeholderTextColor={colors.textMuted}
+                    secureTextEntry={!showPassword}
+                    value={password}
+                    onChangeText={setPassword}
+                    returnKeyType="done"
+                    onSubmitEditing={handleSubmit}
+                  />
+                  <TouchableOpacity onPress={() => setShowPassword(!showPassword)}>
+                    <Ionicons name={showPassword ? "eye-off-outline" : "eye-outline"} size={18} color={colors.textMuted} />
+                  </TouchableOpacity>
+                </View>
+              </View>
+
+              {/* Main Submit Button */}
+              <TouchableOpacity
+                onPress={handleSubmit}
+                disabled={loading}
+                style={[styles.submitBtn, { backgroundColor: colors.primary }]}
+                activeOpacity={0.85}
+              >
+                {loading ? (
+                  <ActivityIndicator size="small" color="#FFFFFF" />
+                ) : (
+                  <Text style={styles.submitBtnText}>
+                    {mode === "login" ? "Sign In to Register" : "Create Teacher Account"}
+                  </Text>
+                )}
+              </TouchableOpacity>
+
+              {/* Quick Demo Button */}
+              <View style={styles.dividerRow}>
+                <View style={[styles.divider, { backgroundColor: colors.border }]} />
+                <Text style={[styles.dividerText, { color: colors.textMuted }]}>OR</Text>
+                <View style={[styles.divider, { backgroundColor: colors.border }]} />
+              </View>
+
+              <TouchableOpacity
+                onPress={handleDemoLogin}
+                disabled={loading}
+                style={[styles.demoBtn, { backgroundColor: colors.primaryLight }]}
+                activeOpacity={0.8}
+              >
+                <Ionicons name="sparkles" size={16} color={colors.primaryText} />
+                <Text style={[styles.demoBtnText, { color: colors.primaryText }]}>
+                  Try Instant Demo Account
+                </Text>
               </TouchableOpacity>
             </View>
-          </View>
-
-          {/* Main Submit Button */}
-          <TouchableOpacity
-            onPress={handleSubmit}
-            disabled={loading}
-            style={[styles.submitBtn, { backgroundColor: colors.primary }]}
-            activeOpacity={0.85}
-          >
-            {loading ? (
-              <ActivityIndicator size="small" color="#FFFFFF" />
-            ) : (
-              <Text style={styles.submitBtnText}>
-                {mode === "login" ? "Sign In to Register" : "Create Teacher Account"}
-              </Text>
-            )}
-          </TouchableOpacity>
-
-          {/* Quick Demo Button */}
-          <View style={styles.dividerRow}>
-            <View style={[styles.divider, { backgroundColor: colors.border }]} />
-            <Text style={[styles.dividerText, { color: colors.textMuted }]}>OR</Text>
-            <View style={[styles.divider, { backgroundColor: colors.border }]} />
-          </View>
-
-          <TouchableOpacity
-            onPress={handleDemoLogin}
-            disabled={loading}
-            style={[styles.demoBtn, { backgroundColor: colors.primaryLight }]}
-            activeOpacity={0.8}
-          >
-            <Ionicons name="sparkles" size={16} color={colors.primaryText} />
-            <Text style={[styles.demoBtnText, { color: colors.primaryText }]}>
-              Try Instant Demo Account
-            </Text>
-          </TouchableOpacity>
+          </ScrollView>
         </View>
-      </ScrollView>
-    </View>
+      </TouchableWithoutFeedback>
+    </KeyboardAvoidingView>
   );
 }
 
@@ -218,39 +252,40 @@ const styles = StyleSheet.create({
     flex: 1,
   },
   headerBanner: {
-    paddingTop: 56,
-    paddingBottom: 32,
+    paddingBottom: 28,
     alignItems: "center",
-    borderBottomLeftRadius: 36,
-    borderBottomRightRadius: 36,
+    borderBottomLeftRadius: 32,
+    borderBottomRightRadius: 32,
   },
   iconCircle: {
-    width: 64,
-    height: 64,
-    borderRadius: 32,
+    width: 56,
+    height: 56,
+    borderRadius: 28,
     backgroundColor: "rgba(255, 255, 255, 0.2)",
     alignItems: "center",
     justifyContent: "center",
-    marginBottom: 12,
+    marginBottom: 8,
   },
   appTitle: {
-    fontSize: 26,
+    fontSize: 24,
     fontWeight: "800",
     color: "#FFFFFF",
   },
   appSubtitle: {
-    fontSize: 13,
+    fontSize: 12,
     color: "#A7F3D0",
     marginTop: 2,
   },
   scrollContent: {
-    padding: 20,
+    paddingHorizontal: 20,
+    paddingTop: 0,
+    paddingBottom: 140,
   },
   authCard: {
     borderRadius: 24,
     borderWidth: 1,
     padding: 20,
-    marginTop: -20,
+    marginTop: -16,
     elevation: 4,
     shadowColor: "#000",
     shadowOffset: { width: 0, height: 2 },
@@ -262,7 +297,7 @@ const styles = StyleSheet.create({
     padding: 4,
     borderRadius: 16,
     borderWidth: 1,
-    marginBottom: 20,
+    marginBottom: 18,
   },
   switcherTab: {
     flex: 1,
