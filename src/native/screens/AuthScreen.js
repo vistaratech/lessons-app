@@ -21,7 +21,7 @@ import { useAuth } from "../contexts/AuthContext";
 
 export default function AuthScreen() {
   const insets = useSafeAreaInsets();
-  const { colors, dark } = useTheme();
+  const { colors } = useTheme();
   const { login, register, loginDemo } = useAuth();
 
   const [mode, setMode] = useState("login"); // 'login' | 'register'
@@ -74,262 +74,188 @@ export default function AuthScreen() {
 
   return (
     <KeyboardAvoidingView
-      style={[styles.container, { backgroundColor: dark ? "#090D16" : "#F8FAFC" }]}
+      style={[styles.container, { backgroundColor: colors.background }]}
       behavior={Platform.OS === "ios" ? "padding" : "height"}
       keyboardVerticalOffset={Platform.OS === "ios" ? 0 : 20}
     >
-      <StatusBar barStyle="light-content" backgroundColor="#047857" translucent />
+      <StatusBar barStyle="light-content" backgroundColor={colors.headerGradStart} translucent />
 
       <TouchableWithoutFeedback onPress={Keyboard.dismiss} accessible={false}>
         <View style={{ flex: 1 }}>
-          {/* Decorative Background Curved Gradient Hero Header */}
-          <View style={[styles.heroHeader, { paddingTop: headerPaddingTop }]}>
-            <View style={styles.heroBadge}>
-              <Ionicons name="sparkles" size={12} color="#FEF08A" />
-              <Text style={styles.heroBadgeText}>AI TEACHER ASSISTANT</Text>
-            </View>
-
-            <Text style={styles.heroTitle}>Lesson Register</Text>
-            <Text style={styles.heroSubtitle}>Cloud sync, Camera OCR & Syllabus Tracker</Text>
-          </View>
-
-          {/* Main Floating Auth Card */}
           <ScrollView
             contentContainerStyle={styles.scrollContent}
             showsVerticalScrollIndicator={false}
             keyboardShouldPersistTaps="handled"
             bounces={true}
           >
-            <View
-              style={[
-                styles.authCard,
-                {
-                  backgroundColor: colors.card,
-                  borderColor: colors.border,
-                  shadowColor: colors.shadow,
-                },
-              ]}
-            >
-              {/* Modern Segmented Pill Switcher */}
-              <View style={[styles.pillContainer, { backgroundColor: dark ? "#1E293B" : "#F1F5F9" }]}>
-                <TouchableOpacity
-                  onPress={() => {
-                    Keyboard.dismiss();
-                    setMode("login");
-                  }}
-                  style={[
-                    styles.pillTab,
-                    mode === "login" && [
-                      styles.activePillTab,
-                      { backgroundColor: colors.primary, shadowColor: colors.primary },
-                    ],
-                  ]}
-                  activeOpacity={0.85}
-                >
-                  <Ionicons
-                    name="log-in-outline"
-                    size={16}
-                    color={mode === "login" ? "#FFFFFF" : colors.textMuted}
-                  />
-                  <Text style={[styles.pillText, { color: mode === "login" ? "#FFFFFF" : colors.textMuted }]}>
-                    Sign In
-                  </Text>
-                </TouchableOpacity>
-
-                <TouchableOpacity
-                  onPress={() => {
-                    Keyboard.dismiss();
-                    setMode("register");
-                  }}
-                  style={[
-                    styles.pillTab,
-                    mode === "register" && [
-                      styles.activePillTab,
-                      { backgroundColor: colors.primary, shadowColor: colors.primary },
-                    ],
-                  ]}
-                  activeOpacity={0.85}
-                >
-                  <Ionicons
-                    name="person-add-outline"
-                    size={16}
-                    color={mode === "register" ? "#FFFFFF" : colors.textMuted}
-                  />
-                  <Text style={[styles.pillText, { color: mode === "register" ? "#FFFFFF" : colors.textMuted }]}>
-                    New Account
-                  </Text>
-                </TouchableOpacity>
+            {/* Full Spacious Hero Banner */}
+            <View style={[styles.headerBanner, { backgroundColor: colors.headerGradStart, paddingTop: headerPaddingTop }]}>
+              <View style={styles.iconCircle}>
+                <Ionicons name="school" size={32} color="#FFFFFF" />
               </View>
+              <Text style={styles.appTitle}>Lesson Register</Text>
+              <Text style={styles.appSubtitle}>Teacher's Cloud Workspace</Text>
 
-              {/* Form Input Fields */}
-              {mode === "register" ? (
-                <View style={styles.fieldBox}>
-                  <Text style={[styles.fieldLabel, { color: colors.textSecondary }]}>Full Name</Text>
-                  <View
-                    style={[
-                      styles.inputBox,
-                      { backgroundColor: colors.background, borderColor: colors.border },
-                    ]}
-                  >
-                    <View style={[styles.inputIconBg, { backgroundColor: colors.primaryLight }]}>
-                      <Ionicons name="person" size={16} color={colors.primary} />
-                    </View>
-                    <TextInput
-                      style={[styles.textInput, { color: colors.text }]}
-                      placeholder="e.g. Dr. Ananya Sharma"
-                      placeholderTextColor={colors.textMuted}
-                      value={name}
-                      onChangeText={setName}
-                      returnKeyType="next"
-                      underlineColorAndroid="transparent"
-                    />
-                  </View>
+              <View style={styles.heroFeatureRow}>
+                <View style={styles.heroPill}>
+                  <Ionicons name="cloud-done-outline" size={12} color="#A7F3D0" />
+                  <Text style={styles.heroPillText}>Cloud Sync</Text>
                 </View>
-              ) : null}
-
-              <View style={styles.fieldBox}>
-                <Text style={[styles.fieldLabel, { color: colors.textSecondary }]}>Email Address</Text>
-                <View
-                  style={[
-                    styles.inputBox,
-                    { backgroundColor: colors.background, borderColor: colors.border },
-                  ]}
-                >
-                  <View style={[styles.inputIconBg, { backgroundColor: colors.indigoLight }]}>
-                    <Ionicons name="mail" size={16} color={colors.indigo} />
-                  </View>
-                  <TextInput
-                    style={[styles.textInput, { color: colors.text }]}
-                    placeholder="teacher@school.edu"
-                    placeholderTextColor={colors.textMuted}
-                    keyboardType="email-address"
-                    autoCapitalize="none"
-                    value={email}
-                    onChangeText={setEmail}
-                    returnKeyType="next"
-                    underlineColorAndroid="transparent"
-                  />
+                <View style={styles.heroPill}>
+                  <Ionicons name="camera-outline" size={12} color="#A7F3D0" />
+                  <Text style={styles.heroPillText}>Book OCR</Text>
+                </View>
+                <View style={styles.heroPill}>
+                  <Ionicons name="shield-checkmark-outline" size={12} color="#A7F3D0" />
+                  <Text style={styles.heroPillText}>Secure</Text>
                 </View>
               </View>
-
-              {mode === "register" ? (
-                <View style={styles.fieldBox}>
-                  <Text style={[styles.fieldLabel, { color: colors.textSecondary }]}>
-                    School / Institution (Optional)
-                  </Text>
-                  <View
-                    style={[
-                      styles.inputBox,
-                      { backgroundColor: colors.background, borderColor: colors.border },
-                    ]}
-                  >
-                    <View style={[styles.inputIconBg, { backgroundColor: colors.accentLight }]}>
-                      <Ionicons name="business" size={16} color={colors.accent} />
-                    </View>
-                    <TextInput
-                      style={[styles.textInput, { color: colors.text }]}
-                      placeholder="e.g. Delhi Public School"
-                      placeholderTextColor={colors.textMuted}
-                      value={school}
-                      onChangeText={setSchool}
-                      returnKeyType="next"
-                      underlineColorAndroid="transparent"
-                    />
-                  </View>
-                </View>
-              ) : null}
-
-              <View style={styles.fieldBox}>
-                <Text style={[styles.fieldLabel, { color: colors.textSecondary }]}>Password</Text>
-                <View
-                  style={[
-                    styles.inputBox,
-                    { backgroundColor: colors.background, borderColor: colors.border },
-                  ]}
-                >
-                  <View style={[styles.inputIconBg, { backgroundColor: colors.roseLight }]}>
-                    <Ionicons name="lock-closed" size={16} color={colors.rose} />
-                  </View>
-                  <TextInput
-                    style={[styles.textInput, { color: colors.text }]}
-                    placeholder="••••••••"
-                    placeholderTextColor={colors.textMuted}
-                    secureTextEntry={!showPassword}
-                    value={password}
-                    onChangeText={setPassword}
-                    returnKeyType="done"
-                    onSubmitEditing={handleSubmit}
-                    underlineColorAndroid="transparent"
-                  />
-                  <TouchableOpacity onPress={() => setShowPassword(!showPassword)} style={styles.eyeBtn}>
-                    <Ionicons
-                      name={showPassword ? "eye-off" : "eye"}
-                      size={18}
-                      color={colors.textMuted}
-                    />
-                  </TouchableOpacity>
-                </View>
-              </View>
-
-              {/* Main Submit Action Button */}
-              <TouchableOpacity
-                onPress={handleSubmit}
-                disabled={loading}
-                style={[styles.primarySubmitBtn, { backgroundColor: colors.primary }]}
-                activeOpacity={0.88}
-              >
-                {loading ? (
-                  <ActivityIndicator size="small" color="#FFFFFF" />
-                ) : (
-                  <View style={styles.btnRow}>
-                    <Text style={styles.primarySubmitText}>
-                      {mode === "login" ? "Sign In to Register" : "Create Teacher Account"}
-                    </Text>
-                    <Ionicons name="arrow-forward" size={18} color="#FFFFFF" />
-                  </View>
-                )}
-              </TouchableOpacity>
-
-              {/* Divider */}
-              <View style={styles.dividerBox}>
-                <View style={[styles.dividerLine, { backgroundColor: colors.border }]} />
-                <Text style={[styles.dividerLabel, { color: colors.textMuted }]}>OR</Text>
-                <View style={[styles.dividerLine, { backgroundColor: colors.border }]} />
-              </View>
-
-              {/* Quick Instant Demo Account Pill */}
-              <TouchableOpacity
-                onPress={handleDemoLogin}
-                disabled={loading}
-                style={[
-                  styles.demoPillBtn,
-                  {
-                    backgroundColor: colors.primaryLight,
-                    borderColor: colors.primary,
-                  },
-                ]}
-                activeOpacity={0.8}
-              >
-                <Ionicons name="sparkles" size={18} color={colors.primaryText} />
-                <Text style={[styles.demoPillText, { color: colors.primaryText }]}>
-                  Try Instant Demo Account
-                </Text>
-              </TouchableOpacity>
             </View>
 
-            {/* Feature Highlights Row */}
-            <View style={styles.featureRow}>
-              <View style={[styles.featureTag, { backgroundColor: colors.card, borderColor: colors.border }]}>
-                <Ionicons name="camera" size={13} color={colors.primary} />
-                <Text style={[styles.featureText, { color: colors.textSecondary }]}>Camera OCR</Text>
-              </View>
-              <View style={[styles.featureTag, { backgroundColor: colors.card, borderColor: colors.border }]}>
-                <Ionicons name="cloud-upload" size={13} color={colors.indigo} />
-                <Text style={[styles.featureText, { color: colors.textSecondary }]}>Neon Cloud Sync</Text>
-              </View>
-              <View style={[styles.featureTag, { backgroundColor: colors.card, borderColor: colors.border }]}>
-                <Ionicons name="ribbon" size={13} color={colors.accent} />
-                <Text style={[styles.featureText, { color: colors.textSecondary }]}>CBSE Tracker</Text>
+            {/* Auth Form Card */}
+            <View style={styles.formContainer}>
+              <View style={[styles.authCard, { backgroundColor: colors.card, borderColor: colors.border }]}>
+                {/* Segmented Mode Switcher */}
+                <View style={[styles.switcherContainer, { backgroundColor: colors.background, borderColor: colors.border }]}>
+                  <TouchableOpacity
+                    onPress={() => {
+                      Keyboard.dismiss();
+                      setMode("login");
+                    }}
+                    style={[
+                      styles.switcherTab,
+                      mode === "login" && { backgroundColor: colors.primary, borderRadius: 12 },
+                    ]}
+                    activeOpacity={0.8}
+                  >
+                    <Text style={[styles.switcherText, { color: mode === "login" ? "#FFFFFF" : colors.textMuted }]}>
+                      Sign In
+                    </Text>
+                  </TouchableOpacity>
+
+                  <TouchableOpacity
+                    onPress={() => {
+                      Keyboard.dismiss();
+                      setMode("register");
+                    }}
+                    style={[
+                      styles.switcherTab,
+                      mode === "register" && { backgroundColor: colors.primary, borderRadius: 12 },
+                    ]}
+                    activeOpacity={0.8}
+                  >
+                    <Text style={[styles.switcherText, { color: mode === "register" ? "#FFFFFF" : colors.textMuted }]}>
+                      Create Account
+                    </Text>
+                  </TouchableOpacity>
+                </View>
+
+                {/* Form Fields */}
+                {mode === "register" ? (
+                  <View style={styles.fieldBox}>
+                    <Text style={[styles.label, { color: colors.textSecondary }]}>Full Name</Text>
+                    <View style={[styles.inputRow, { backgroundColor: colors.background, borderColor: colors.border }]}>
+                      <Ionicons name="person-outline" size={18} color={colors.textMuted} />
+                      <TextInput
+                        style={[styles.input, { color: colors.text }]}
+                        placeholder="e.g. Dr. Ananya Sharma"
+                        placeholderTextColor={colors.textMuted}
+                        value={name}
+                        onChangeText={setName}
+                        returnKeyType="next"
+                      />
+                    </View>
+                  </View>
+                ) : null}
+
+                <View style={styles.fieldBox}>
+                  <Text style={[styles.label, { color: colors.textSecondary }]}>Email Address</Text>
+                  <View style={[styles.inputRow, { backgroundColor: colors.background, borderColor: colors.border }]}>
+                    <Ionicons name="mail-outline" size={18} color={colors.textMuted} />
+                    <TextInput
+                      style={[styles.input, { color: colors.text }]}
+                      placeholder="teacher@school.edu"
+                      placeholderTextColor={colors.textMuted}
+                      keyboardType="email-address"
+                      autoCapitalize="none"
+                      value={email}
+                      onChangeText={setEmail}
+                      returnKeyType="next"
+                    />
+                  </View>
+                </View>
+
+                {mode === "register" ? (
+                  <View style={styles.fieldBox}>
+                    <Text style={[styles.label, { color: colors.textSecondary }]}>School / Institution (Optional)</Text>
+                    <View style={[styles.inputRow, { backgroundColor: colors.background, borderColor: colors.border }]}>
+                      <Ionicons name="business-outline" size={18} color={colors.textMuted} />
+                      <TextInput
+                        style={[styles.input, { color: colors.text }]}
+                        placeholder="e.g. Delhi Public School"
+                        placeholderTextColor={colors.textMuted}
+                        value={school}
+                        onChangeText={setSchool}
+                        returnKeyType="next"
+                      />
+                    </View>
+                  </View>
+                ) : null}
+
+                <View style={styles.fieldBox}>
+                  <Text style={[styles.label, { color: colors.textSecondary }]}>Password</Text>
+                  <View style={[styles.inputRow, { backgroundColor: colors.background, borderColor: colors.border }]}>
+                    <Ionicons name="lock-closed-outline" size={18} color={colors.textMuted} />
+                    <TextInput
+                      style={[styles.input, { color: colors.text }]}
+                      placeholder="••••••••"
+                      placeholderTextColor={colors.textMuted}
+                      secureTextEntry={!showPassword}
+                      value={password}
+                      onChangeText={setPassword}
+                      returnKeyType="done"
+                      onSubmitEditing={handleSubmit}
+                    />
+                    <TouchableOpacity onPress={() => setShowPassword(!showPassword)}>
+                      <Ionicons name={showPassword ? "eye-off-outline" : "eye-outline"} size={18} color={colors.textMuted} />
+                    </TouchableOpacity>
+                  </View>
+                </View>
+
+                {/* Main Submit Button */}
+                <TouchableOpacity
+                  onPress={handleSubmit}
+                  disabled={loading}
+                  style={[styles.submitBtn, { backgroundColor: colors.primary }]}
+                  activeOpacity={0.85}
+                >
+                  {loading ? (
+                    <ActivityIndicator size="small" color="#FFFFFF" />
+                  ) : (
+                    <Text style={styles.submitBtnText}>
+                      {mode === "login" ? "Sign In to Register" : "Create Teacher Account"}
+                    </Text>
+                  )}
+                </TouchableOpacity>
+
+                {/* Quick Demo Button */}
+                <View style={styles.dividerRow}>
+                  <View style={[styles.divider, { backgroundColor: colors.border }]} />
+                  <Text style={[styles.dividerText, { color: colors.textMuted }]}>OR</Text>
+                  <View style={[styles.divider, { backgroundColor: colors.border }]} />
+                </View>
+
+                <TouchableOpacity
+                  onPress={handleDemoLogin}
+                  disabled={loading}
+                  style={[styles.demoBtn, { backgroundColor: colors.primaryLight }]}
+                  activeOpacity={0.8}
+                >
+                  <Ionicons name="sparkles" size={16} color={colors.primaryText} />
+                  <Text style={[styles.demoBtnText, { color: colors.primaryText }]}>
+                    Try Instant Demo Account
+                  </Text>
+                </TouchableOpacity>
               </View>
             </View>
           </ScrollView>
@@ -343,184 +269,156 @@ const styles = StyleSheet.create({
   container: {
     flex: 1,
   },
-  heroHeader: {
-    backgroundColor: "#047857",
-    paddingBottom: 38,
-    paddingHorizontal: 24,
+  scrollContent: {
+    paddingBottom: 140,
+  },
+  headerBanner: {
+    paddingBottom: 32,
     alignItems: "center",
     borderBottomLeftRadius: 36,
     borderBottomRightRadius: 36,
+    paddingHorizontal: 20,
+    elevation: 4,
+    shadowColor: "#047857",
+    shadowOffset: { width: 0, height: 3 },
+    shadowOpacity: 0.2,
+    shadowRadius: 6,
   },
-  heroBadge: {
-    flexDirection: "row",
+  iconCircle: {
+    width: 60,
+    height: 60,
+    borderRadius: 30,
+    backgroundColor: "rgba(255, 255, 255, 0.2)",
     alignItems: "center",
-    gap: 6,
-    backgroundColor: "rgba(255, 255, 255, 0.18)",
-    paddingHorizontal: 12,
-    paddingVertical: 5,
-    borderRadius: 20,
-    borderWidth: 1,
-    borderColor: "rgba(255, 255, 255, 0.25)",
+    justifyContent: "center",
     marginBottom: 10,
+    borderWidth: 1,
+    borderColor: "rgba(255, 255, 255, 0.3)",
   },
-  heroBadgeText: {
-    color: "#FFFFFF",
-    fontSize: 10,
+  appTitle: {
+    fontSize: 26,
     fontWeight: "800",
-    letterSpacing: 1,
-  },
-  heroTitle: {
-    fontSize: 28,
-    fontWeight: "900",
     color: "#FFFFFF",
-    letterSpacing: 0.4,
+    letterSpacing: 0.3,
   },
-  heroSubtitle: {
+  appSubtitle: {
     fontSize: 13,
     color: "#A7F3D0",
     marginTop: 3,
-    fontWeight: "500",
+    fontWeight: "600",
   },
-  scrollContent: {
-    paddingHorizontal: 20,
-    paddingTop: 0,
-    paddingBottom: 140,
-  },
-  authCard: {
-    borderRadius: 28,
-    borderWidth: 1,
-    padding: 22,
-    marginTop: -22,
-    elevation: 8,
-    shadowOffset: { width: 0, height: 4 },
-    shadowOpacity: 0.12,
-    shadowRadius: 10,
-  },
-  pillContainer: {
+  heroFeatureRow: {
     flexDirection: "row",
-    padding: 4,
-    borderRadius: 20,
-    marginBottom: 20,
+    gap: 8,
+    marginTop: 14,
   },
-  pillTab: {
-    flex: 1,
+  heroPill: {
     flexDirection: "row",
     alignItems: "center",
-    justifyContent: "center",
-    gap: 6,
-    paddingVertical: 11,
-    borderRadius: 16,
+    gap: 4,
+    backgroundColor: "rgba(255, 255, 255, 0.15)",
+    paddingHorizontal: 10,
+    paddingVertical: 4,
+    borderRadius: 14,
+    borderWidth: 1,
+    borderColor: "rgba(255, 255, 255, 0.25)",
   },
-  activePillTab: {
+  heroPillText: {
+    color: "#FFFFFF",
+    fontSize: 10,
+    fontWeight: "700",
+  },
+  formContainer: {
+    paddingHorizontal: 16,
+    marginTop: 16,
+  },
+  authCard: {
+    borderRadius: 24,
+    borderWidth: 1,
+    padding: 20,
     elevation: 3,
+    shadowColor: "#000",
     shadowOffset: { width: 0, height: 2 },
-    shadowOpacity: 0.2,
-    shadowRadius: 4,
+    shadowOpacity: 0.08,
+    shadowRadius: 6,
   },
-  pillText: {
+  switcherContainer: {
+    flexDirection: "row",
+    padding: 4,
+    borderRadius: 16,
+    borderWidth: 1,
+    marginBottom: 18,
+  },
+  switcherTab: {
+    flex: 1,
+    paddingVertical: 10,
+    alignItems: "center",
+    justifyContent: "center",
+  },
+  switcherText: {
     fontSize: 13,
-    fontWeight: "800",
+    fontWeight: "700",
   },
   fieldBox: {
     marginBottom: 14,
   },
-  fieldLabel: {
+  label: {
     fontSize: 12,
     fontWeight: "700",
     marginBottom: 6,
   },
-  inputBox: {
+  inputRow: {
     flexDirection: "row",
     alignItems: "center",
     borderWidth: 1,
-    borderRadius: 18,
-    paddingHorizontal: 10,
-    height: 50,
+    borderRadius: 16,
+    paddingHorizontal: 14,
+    height: 48,
+    gap: 10,
   },
-  inputIconBg: {
-    width: 32,
-    height: 32,
-    borderRadius: 12,
-    alignItems: "center",
-    justifyContent: "center",
-    marginRight: 10,
-  },
-  textInput: {
+  input: {
     flex: 1,
     fontSize: 14,
     height: "100%",
     outlineStyle: "none",
-    paddingVertical: 0,
-    borderWidth: 0,
   },
-  eyeBtn: {
-    padding: 6,
-  },
-  primarySubmitBtn: {
-    paddingVertical: 15,
-    borderRadius: 22,
+  submitBtn: {
+    paddingVertical: 14,
+    borderRadius: 20,
     alignItems: "center",
     justifyContent: "center",
     marginTop: 10,
-    elevation: 4,
-    shadowOffset: { width: 0, height: 3 },
-    shadowOpacity: 0.25,
-    shadowRadius: 6,
+    elevation: 3,
   },
-  btnRow: {
-    flexDirection: "row",
-    alignItems: "center",
-    gap: 8,
-  },
-  primarySubmitText: {
+  submitBtnText: {
     color: "#FFFFFF",
     fontSize: 15,
     fontWeight: "800",
   },
-  dividerBox: {
+  dividerRow: {
     flexDirection: "row",
     alignItems: "center",
     marginVertical: 18,
     gap: 10,
   },
-  dividerLine: {
+  divider: {
     flex: 1,
     height: 1,
   },
-  dividerLabel: {
+  dividerText: {
     fontSize: 11,
-    fontWeight: "800",
+    fontWeight: "700",
   },
-  demoPillBtn: {
+  demoBtn: {
     flexDirection: "row",
     alignItems: "center",
     justifyContent: "center",
     gap: 8,
-    paddingVertical: 13,
-    borderRadius: 20,
-    borderWidth: 1,
+    paddingVertical: 12,
+    borderRadius: 18,
   },
-  demoPillText: {
+  demoBtnText: {
     fontSize: 13,
-    fontWeight: "800",
-  },
-  featureRow: {
-    flexDirection: "row",
-    justifyContent: "center",
-    gap: 8,
-    marginTop: 18,
-  },
-  featureTag: {
-    flexDirection: "row",
-    alignItems: "center",
-    gap: 5,
-    paddingHorizontal: 10,
-    paddingVertical: 6,
-    borderRadius: 14,
-    borderWidth: 1,
-  },
-  featureText: {
-    fontSize: 11,
     fontWeight: "700",
   },
 });
